@@ -27,6 +27,10 @@ Windows system tray monitor for [Claude Code](https://docs.anthropic.com/en/docs
 
 Grab `ClaudeTray.exe` from the [latest release](../../releases/latest) and run it. No installer needed.
 
+### Installer
+
+`python build.py`, then `ISCC installer.iss` (Inno Setup 6) builds `dist\ClaudeTraySetup.exe`. It installs per-user to `%LOCALAPPDATA%\Programs\ClaudeTray` with a Start menu shortcut, no admin prompt.
+
 ### From source
 
 ```
