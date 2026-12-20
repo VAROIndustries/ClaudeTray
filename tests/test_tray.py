@@ -91,10 +91,11 @@ def test_queue_section_hidden_when_not_configured(app):
 def test_queue_section_lists_waiting_sessions(app):
     tray, _ = app
     tray.queue_client = _FakeClient()
-    tray.on_queue_update([_row("a", "permission"), _row("b", "done", "Rideline")], None)
+    tray.on_queue_update([_row("a", "permission"), _row("b", "done", "Rideline"), _row("c", "question")], None)
     texts = [i.text for i in tray._queue_menu_items() if i is not pystray.Menu.SEPARATOR]
     assert texts[0] == "Waiting on you (2)"
     assert texts[1].startswith("[!!] FairKeep  -  needs permission  -  2m")
+    assert not any("Rideline" in t for t in texts)  # finished sessions are hidden
     assert "Open Claude Queue Page" in texts
     assert "Waiting on you: 2 (permission!)" in tray._icon.title
 

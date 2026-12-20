@@ -18,7 +18,7 @@ Windows system tray monitor for [Claude Code](https://docs.anthropic.com/en/docs
 - **Auto-detect** — Reads Claude Code's statusline data automatically, no configuration needed
 - **Usage history** — Tracks usage over time in a local SQLite database
 - **Run on startup** — Optional Windows startup integration
-- **Claude Queue** — Optional: a count on the icon of the Claude sessions waiting on you (red for a permission prompt, amber for a question, green for finished), a notification when one starts needing you, and a menu list with Open / Copy resume command / Snooze / Dismiss. Needs your own [Claude Queue](https://github.com/VAROIndustries/claude-queue) Worker
+- **Claude Queue** — Optional: a count on the icon of the Claude sessions waiting on you (red for a permission prompt, amber for a question; finished sessions stay on the Claude Queue page only), a notification when one starts needing you, and a menu list with Open / Copy resume command / Snooze / Dismiss. Needs your own [Claude Queue](https://github.com/VAROIndustries/claude-queue) Worker
 - **Claude Browsers** — Lists every browser profile with the Claude in Chrome extension, with its device ID. Click one to copy a "use this browser" line for Claude, so "Browser 1 / Browser 2" stops being a guess
 
 ## Install

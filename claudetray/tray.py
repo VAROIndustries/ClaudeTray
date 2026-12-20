@@ -123,8 +123,9 @@ class TrayApp:
     def on_queue_update(self, rows, error: Optional[str]):
         self.queue_error = error
         if rows is not None:
-            new = [r for r in rows if self._queue_seen is not None
-                   and r.id not in self._queue_seen and r.kind != "done"]
+            # Finished sessions need no reply; the Claude Queue page still lists them.
+            rows = [r for r in rows if r.kind != "done"]
+            new = [r for r in rows if self._queue_seen is not None and r.id not in self._queue_seen]
             self._queue_seen = {r.id for r in rows}
             self.queue_rows = rows
             if new:
